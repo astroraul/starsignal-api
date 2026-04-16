@@ -98,10 +98,9 @@ function copyKey(key) {
 
 // ── Stripe Checkout ───────────────────────────────────────────────────────────
 const PRICE_IDS = {
-  // Replace these with your actual Stripe price IDs after setup
-  explorer:    window.STRIPE_PRICE_EXPLORER    || '',
-  researcher:  window.STRIPE_PRICE_RESEARCHER  || '',
-  observatory: window.STRIPE_PRICE_OBSERVATORY || '',
+  explorer:    'price_1TMrBWB2TGUTmA5lffQjbEeI',
+  researcher:  'price_1TMrD0B2TGUTmA5lJfUbDE1B',
+  observatory: 'price_1TMrDRB2TGUTmA5lXAwTX492',
 };
 
 async function checkout(tier) {
