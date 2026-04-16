@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dashboard — StarSignal</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/style.css"/>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="/" class="nav-logo">&#11088; StarSignal</a>
+  <div class="nav-links">
+    <a href="/docs">API Docs</a>
+    <a href="#pricing">Upgrade</a>
+    <a href="/" class="btn btn-outline btn-sm">Home</a>
+  </div>
+</nav>
+
+<div class="dash-layout">
+
+  <!-- Sidebar -->
+  <aside class="dash-sidebar">
+    <a href="#overview" class="active">&#128200; Overview</a>
+    <a href="#apikey">&#128273; API Key</a>
+    <a href="#endpoints">&#128196; Endpoints</a>
+    <a href="#pricing">&#9650; Upgrade</a>
+    <a href="/docs">&#128366; Full Docs</a>
+    <br/>
+    <a href="/" style="margin-top:auto">&#8592; Back to site</a>
+  </aside>
+
+  <!-- Main -->
+  <main class="dash-main">
+
+    <!-- Overview -->
+    <div id="overview">
+      <div class="dash-title">Dashboard</div>
+      <div class="dash-sub">
+        <span id="dash-email">your@email.com</span> &nbsp;&bull;&nbsp;
+        <span id="dash-tier-badge" class="tier-badge tier-free">Free</span>
+      </div>
+
+      <div class="cards-row">
+        <div class="info-card">
+          <div class="label">Requests Today</div>
+          <div class="value accent"><span id="dash-used">—</span> <span id="dash-limit" style="font-size:1rem;color:var(--muted)">/ 10</span></div>
+          <div class="progress-bar"><div class="progress-fill" id="dash-progress" style="width:0%"></div></div>
+        </div>
+        <div class="info-card">
+          <div class="label">Plan</div>
+          <div class="value green" id="dash-tier">Free</div>
+        </div>
+        <div class="info-card">
+          <div class="label">API Status</div>
+          <div class="value green">&#9679; Operational</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- API Key -->
+    <div id="apikey" class="section-box">
+      <h3>&#128273; Your API Key</h3>
+      <p style="color:var(--muted);font-size:.875rem;margin-bottom:1rem">
+        Include this in every request as the <code style="background:rgba(79,142,247,0.1);color:var(--accent);padding:0 .35rem;border-radius:4px">X-API-Key</code> header.
+      </p>
+      <div class="key-display">
+        <span id="dash-api-key">ss_••••••••••••••••••••••••••••••••••••••••••••</span>
+        <button class="copy-btn" onclick="copyApiKey()">Copy</button>
+      </div>
+      <div style="margin-top:1rem;background:var(--bg);padding:1rem;border-radius:8px;font-family:var(--mono);font-size:.82rem;color:var(--muted)">
+        <span style="color:var(--green)">curl</span>
+        https://starsignal.app/v1/targets \<br/>
+        &nbsp;&nbsp;-H <span style="color:var(--yellow)">"X-API-Key: &lt;your-key&gt;"</span>
+      </div>
+    </div>
+
+    <!-- Endpoints -->
+    <div id="endpoints" class="section-box">
+      <h3>&#128196; API Endpoints</h3>
+      <ul class="endpoint-list">
+        <li>
+          <div>
+            <span class="method get">GET</span>
+            <div class="endpoint-path">/v1/targets</div>
+            <div class="endpoint-desc">List top TOI candidates. Params: <code>limit</code>, <code>min_depth_ppm</code></div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <span class="method get">GET</span>
+            <div class="endpoint-path">/v1/targets/{toi_id}</div>
+            <div class="endpoint-desc">Detailed catalog data for a single TOI including stellar params.</div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <span class="method get">GET</span>
+            <div class="endpoint-path">/v1/targets/{toi_id}/transit-windows</div>
+            <div class="endpoint-desc">Predicted transit mid-times. Param: <code>days_ahead</code> (max 365)</div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <span class="method post">POST</span>
+            <div class="endpoint-path">/v1/analyze/{toi_id}</div>
+            <div class="endpoint-desc">
+              Submit BLS analysis job. Body: <code>{"blind":false,"fit":true,"mcmc":false,"multi":1}</code><br/>
+              <span style="color:var(--accent);font-size:.78rem">&#128274; Explorer tier required</span>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <span class="method get">GET</span>
+            <div class="endpoint-path">/v1/jobs/{job_id}</div>
+            <div class="endpoint-desc">Poll job status. Returns results when <code>status == "done"</code></div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <span class="method get">GET</span>
+            <div class="endpoint-path">/account/me</div>
+            <div class="endpoint-desc">Your tier, usage today, and feature flags.</div>
+          </div>
+        </li>
+      </ul>
+      <a href="/docs" class="btn btn-outline" style="margin-top:1.25rem">Full Interactive Docs (Swagger)</a>
+    </div>
+
+    <!-- Quick example -->
+    <div class="section-box">
+      <h3>&#128187; Python SDK (Quick Start)</h3>
+      <pre style="background:var(--bg);padding:1.25rem;border-radius:8px;font-family:var(--mono);font-size:.82rem;line-height:1.7;overflow-x:auto"><span style="color:var(--muted)"># pip install requests</span>
+<span style="color:var(--accent2)">import</span> requests
+
+API_KEY = <span style="color:var(--yellow)">"ss_your_key_here"</span>
+BASE    = <span style="color:var(--yellow)">"https://starsignal.app"</span>
+H       = {<span style="color:var(--yellow)">"X-API-Key"</span>: API_KEY}
+
+<span style="color:var(--muted)"># List top targets</span>
+targets = requests.get(f<span style="color:var(--yellow)">"{BASE}/v1/targets"</span>, headers=H).json()
+
+<span style="color:var(--muted)"># Get transit windows for TOI-144.01</span>
+windows = requests.get(
+    f<span style="color:var(--yellow)">"{BASE}/v1/targets/144.01/transit-windows"</span>,
+    params={<span style="color:var(--yellow)">"days_ahead"</span>: 30}, headers=H
+).json()
+
+<span style="color:var(--muted)"># Submit a BLS analysis job (Explorer+)</span>
+job = requests.post(
+    f<span style="color:var(--yellow)">"{BASE}/v1/analyze/144.01"</span>,
+    json={<span style="color:var(--yellow)">"fit"</span>: <span style="color:var(--green)">True</span>},
+    headers=H
+).json()
+
+<span style="color:var(--muted)"># Poll for results</span>
+<span style="color:var(--accent2)">import</span> time
+<span style="color:var(--accent2)">while</span> <span style="color:var(--green)">True</span>:
+    result = requests.get(f<span style="color:var(--yellow)">"{BASE}/v1/jobs/{job['job_id']}"</span>, headers=H).json()
+    <span style="color:var(--accent2)">if</span> result[<span style="color:var(--yellow)">"status"</span>] == <span style="color:var(--yellow)">"done"</span>: <span style="color:var(--accent2)">break</span>
+    time.sleep(5)
+
+<span style="color:var(--accent2)">print</span>(result[<span style="color:var(--yellow)">"results"</span>][<span style="color:var(--yellow)">"bls"</span>])</pre>
+    </div>
+
+    <!-- Pricing / Upgrade -->
+    <div id="pricing" class="section-box">
+      <h3>&#9650; Upgrade Your Plan</h3>
+      <p style="color:var(--muted);font-size:.875rem;margin-bottom:1.5rem">Unlock BLS analysis, batman fitting, and MCMC.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem">
+
+        <div class="pricing-card" style="padding:1.25rem">
+          <div class="plan-name">Explorer</div>
+          <div class="plan-price"><span>$9</span><small>/mo</small></div>
+          <ul class="plan-features" style="font-size:.82rem">
+            <li>&#10003; 100 req/day</li>
+            <li>&#10003; BLS analysis</li>
+            <li>&#10003; Batman fit</li>
+          </ul>
+          <button class="btn btn-primary btn-full" onclick="checkout('explorer')">Upgrade</button>
+        </div>
+
+        <div class="pricing-card pricing-featured" style="padding:1.25rem">
+          <div class="plan-name">Researcher</div>
+          <div class="plan-price"><span>$49</span><small>/mo</small></div>
+          <ul class="plan-features" style="font-size:.82rem">
+            <li>&#10003; 500 req/day</li>
+            <li>&#10003; MCMC sampling</li>
+            <li>&#10003; All features</li>
+          </ul>
+          <button class="btn btn-primary btn-full" onclick="checkout('researcher')">Upgrade</button>
+        </div>
+
+        <div class="pricing-card" style="padding:1.25rem">
+          <div class="plan-name">Observatory</div>
+          <div class="plan-price"><span>$199</span><small>/mo</small></div>
+          <ul class="plan-features" style="font-size:.82rem">
+            <li>&#10003; Unlimited</li>
+            <li>&#10003; Priority queue</li>
+            <li>&#10003; Dedicated support</li>
+          </ul>
+          <button class="btn btn-outline btn-full" onclick="checkout('observatory')">Upgrade</button>
+        </div>
+
+      </div>
+      <div class="lock-hint">Already subscribed? <a href="/billing/portal" style="color:var(--accent)">Manage your subscription</a></div>
+    </div>
+
+  </main>
+</div>
+
+<script src="/assets/app.js"></script>
+</body>
+</html>

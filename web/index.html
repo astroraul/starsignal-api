@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>StarSignal — TESS Exoplanet Transit API</title>
+<meta name="description" content="Programmatic access to TESS exoplanet transit detection. Real NASA data. Real science. Pay-as-you-grow."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/style.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="/" class="nav-logo">&#11088; StarSignal</a>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="/docs">API Docs</a>
+    <a href="/dashboard" class="btn btn-outline btn-sm">Dashboard</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="stars" id="stars"></div>
+  <div class="hero-content">
+    <div class="badge">Built on peer-reviewed TESS pipeline</div>
+    <h1>Detect Exoplanets<br/><span class="gradient-text">Programmatically</span></h1>
+    <p class="hero-sub">
+      StarSignal wraps a NASA-grade TESS transit detection pipeline into a simple REST API.
+      Query the TOI catalog, predict transit windows, and run full BLS analyses — in minutes.
+    </p>
+    <div class="hero-cta">
+      <button class="btn btn-primary btn-lg" onclick="openRegister()">Get Free API Key</button>
+      <a href="#demo" class="btn btn-ghost btn-lg">See it work &darr;</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span>7,000+</span><small>TOIs in catalog</small></div>
+      <div class="stat"><span>6 yr</span><small>TESS photometry</small></div>
+      <div class="stat"><span>10 ms</span><small>catalog response</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO TERMINAL -->
+<section class="section" id="demo">
+  <div class="container">
+    <div class="section-label">LIVE EXAMPLE</div>
+    <h2>One request. Real science.</h2>
+    <div class="terminal">
+      <div class="terminal-bar">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <span class="terminal-title">bash</span>
+      </div>
+      <pre class="terminal-body"><span class="cmd">curl</span> https://starsignal.app/v1/targets/144.01 \
+  -H <span class="str">"X-API-Key: ss_your_key_here"</span></pre>
+      <pre class="terminal-output">{
+  <span class="key">"toi_id"</span>: <span class="str">"144.01"</span>,
+  <span class="key">"period_days"</span>: <span class="num">7.3842</span>,
+  <span class="key">"depth_ppm"</span>: <span class="num">2341</span>,
+  <span class="key">"star_radius_solar"</span>: <span class="num">1.12</span>,
+  <span class="key">"star_teff_k"</span>: <span class="num">5923</span>,
+  <span class="key">"equilibrium_temp_k"</span>: <span class="num">874</span>,
+  <span class="key">"insolation_earth"</span>: <span class="num">12.4</span>,
+  <span class="key">"tfop_disposition"</span>: <span class="str">"PC"</span>
+}</pre>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-label">CAPABILITIES</div>
+    <h2>Everything you need to work with TESS data</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">&#128640;</div>
+        <h3>TOI Catalog</h3>
+        <p>Query all 7,000+ TESS Objects of Interest directly from the NASA Exoplanet Archive. Filter by depth, period, or stellar type.</p>
+        <code>GET /v1/targets</code>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#128202;</div>
+        <h3>Transit Windows</h3>
+        <p>Get predicted transit mid-times for any TOI for the next 365 days — no ephemeris math required on your end.</p>
+        <code>GET /v1/targets/:id/transit-windows</code>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#128269;</div>
+        <h3>BLS Analysis</h3>
+        <p>Submit an async BLS job. We download the TESS light curve, detrend it, and return the full detection result including planet radius.</p>
+        <code>POST /v1/analyze/:id</code>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#129668;</div>
+        <h3>Batman Transit Fit</h3>
+        <p>Get Mandel-Agol model fits with physical parameters: Rp/Rs, a/Rs, impact parameter, and T0. Add MCMC for full uncertainties.</p>
+        <code>POST /v1/analyze/:id {"fit": true}</code>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#9889;</div>
+        <h3>False-Positive Vetting</h3>
+        <p>Odd/even transit comparison, secondary eclipse check, and centroid analysis — all automated and returned as structured JSON.</p>
+        <code>POST /v1/analyze/:id {"vet": true}</code>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#127760;</div>
+        <h3>Multi-Planet Search</h3>
+        <p>Iterative BLS to detect multiple planetary signals in a single system. Returns ordered candidates by SNR.</p>
+        <code>POST /v1/analyze/:id {"multi": 3}</code>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section section-dark" id="pricing">
+  <div class="container">
+    <div class="section-label">PRICING</div>
+    <h2>Pay for what you use. Cancel anytime.</h2>
+    <p class="section-sub">All plans include full API access and auto-generated docs. Powered by Stripe.</p>
+    <div class="pricing-grid">
+
+      <div class="pricing-card">
+        <div class="plan-name">Free</div>
+        <div class="plan-price"><span>$0</span><small>/month</small></div>
+        <ul class="plan-features">
+          <li>&#10003; 10 requests / day</li>
+          <li>&#10003; TOI catalog queries</li>
+          <li>&#10003; Transit window predictions</li>
+          <li>&#10007; BLS analysis jobs</li>
+          <li>&#10007; Batman model fitting</li>
+          <li>&#10007; MCMC uncertainties</li>
+        </ul>
+        <button class="btn btn-outline btn-full" onclick="openRegister()">Get Started Free</button>
+      </div>
+
+      <div class="pricing-card pricing-featured">
+        <div class="plan-badge">Most Popular</div>
+        <div class="plan-name">Explorer</div>
+        <div class="plan-price"><span>$9</span><small>/month</small></div>
+        <ul class="plan-features">
+          <li>&#10003; 100 requests / day</li>
+          <li>&#10003; TOI catalog queries</li>
+          <li>&#10003; Transit window predictions</li>
+          <li>&#10003; BLS analysis jobs</li>
+          <li>&#10003; Batman transit fit</li>
+          <li>&#10007; MCMC uncertainties</li>
+        </ul>
+        <button class="btn btn-primary btn-full" onclick="checkout('explorer')">Subscribe — $9/mo</button>
+      </div>
+
+      <div class="pricing-card">
+        <div class="plan-name">Researcher</div>
+        <div class="plan-price"><span>$49</span><small>/month</small></div>
+        <ul class="plan-features">
+          <li>&#10003; 500 requests / day</li>
+          <li>&#10003; TOI catalog queries</li>
+          <li>&#10003; Transit window predictions</li>
+          <li>&#10003; BLS analysis jobs</li>
+          <li>&#10003; Batman transit fit</li>
+          <li>&#10003; MCMC + corner plots</li>
+        </ul>
+        <button class="btn btn-outline btn-full" onclick="checkout('researcher')">Subscribe — $49/mo</button>
+      </div>
+
+      <div class="pricing-card">
+        <div class="plan-name">Observatory</div>
+        <div class="plan-price"><span>$199</span><small>/month</small></div>
+        <ul class="plan-features">
+          <li>&#10003; Unlimited requests</li>
+          <li>&#10003; All features</li>
+          <li>&#10003; Priority job queue</li>
+          <li>&#10003; Dedicated support</li>
+          <li>&#10003; Custom endpoints</li>
+          <li>&#10003; SLA guarantee</li>
+        </ul>
+        <button class="btn btn-outline btn-full" onclick="checkout('observatory')">Subscribe — $199/mo</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHO IS IT FOR -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">USE CASES</div>
+    <h2>Built for people who take planets seriously</h2>
+    <div class="usecases-grid">
+      <div class="usecase">
+        <h3>&#128300; Amateur Astronomers</h3>
+        <p>Plan observing sessions around predicted transit windows. Know exactly when to point your telescope.</p>
+      </div>
+      <div class="usecase">
+        <h3>&#127979; University Researchers</h3>
+        <p>Integrate TESS analysis into Python notebooks via REST — no pipeline setup, no lightkurve debugging.</p>
+      </div>
+      <div class="usecase">
+        <h3>&#128187; App Developers</h3>
+        <p>Build astronomy apps, bots, or dashboards on top of real NASA data without touching the raw pipeline.</p>
+      </div>
+      <div class="usecase">
+        <h3>&#128300; Citizen Science Projects</h3>
+        <p>Feed verified transit candidates into your follow-up workflow automatically via webhooks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <h2>Get your free API key</h2>
+    <p>No credit card required. Start querying the TOI catalog in 30 seconds.</p>
+    <form id="register-form" onsubmit="register(event)">
+      <input type="email" id="email-input" placeholder="you@example.com" required/>
+      <button type="submit" class="btn btn-primary btn-full" id="register-btn">Get API Key</button>
+    </form>
+    <div id="api-key-result" class="api-key-result" style="display:none"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="nav-logo">&#11088; StarSignal</div>
+        <p>TESS transit detection as a service.<br/>Built on peer-reviewed research.</p>
+      </div>
+      <div>
+        <strong>Product</strong>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="/docs">API Docs</a>
+      </div>
+      <div>
+        <strong>Account</strong>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/billing/portal">Manage Plan</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 StarSignal. MIT Licensed pipeline.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/app.js"></script>
+</body>
+</html>

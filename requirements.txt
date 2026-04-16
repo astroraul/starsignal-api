@@ -1,0 +1,25 @@
+# Core scientific stack
+numpy>=1.24
+scipy>=1.11
+pandas>=2.0
+matplotlib>=3.7
+astropy>=5.3
+
+# TESS data access
+lightkurve>=2.4.0
+astroquery>=0.4.7
+
+# Transit model fitting
+batman-package>=2.4.9
+
+# MCMC sampling (optional — needed for --mcmc flag)
+emcee>=3.1.4
+
+# Robust detrending (optional — used when method='wotan' or 'auto')
+wotan>=1.10
+
+# MCMC corner plots (optional — needed for plot_mcmc_corner)
+corner>=2.2.2
+
+# Progress bars
+tqdm>=4.65

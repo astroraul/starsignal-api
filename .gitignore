@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+plots/*.png
+data/*.csv
+data/*.fits
+*.egg-info/
+dist/
+build/
+
+# Secrets — never commit
+.env
+starsignal.db
+starsignal.db-shm
+starsignal.db-wal
+
+# Claude local config
+.claude/
+

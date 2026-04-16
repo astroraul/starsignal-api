@@ -1,0 +1,86 @@
+  [NoveltyFilter] Downloading TOI catalog ... 7807 entries
+  [NoveltyFilter] Downloading confirmed planet catalog ...Warning: 21% (3844/18126) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+Warning: 25% (4768/19050) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+Warning: 27% (3443/12904) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+ 0 entries
+
+=================================================================
+  TIC 22903436  TOI-7032.01  —  Temperate sub-Neptune around K4V
+  P=17.7456 d  depth=1203 ppm  Teff=4526 K  Tmag=8.15
+=================================================================
+  Searching MAST: TIC 22903436  author=SPOC ...
+    Found 5 sector(s).
+  Pipeline used : SPOC
+  Data points   : 71,936
+  Time baseline : 1495.4 days
+  Flux column   : pdcsap_flux
+  Detrend method: wotan  (window = 13.4 h)
+  RMS noise     : 537 ppm
+  [Planet 1] BLS: 20,000 periods × 50 durations
+    Period range  : 16.8583 – 18.6329 days
+    Duration range: 1.0 – 5.3 h
+    Bootstrap FAP (300 iterations) ... FAP = 0.00e+00
+  BLS: P=17.74574 d  SNR=15.6  FAP=0.00e+00  depth=917 ppm
+  Fitting batman transit model on 3550-point phase-fold (u1=0.46, u2=0.22) ...
+  Initial guess: Rp/Rs=0.0303  a/Rs=36.43  inc=89.53°
+  MAP fit: Rp/Rs=0.0303  a/Rs=29.15  inc=80.00°  b=5.061  χ²_r=2.55
+  Fit: Rp/Rs=0.0303  a/Rs=29.15  i=80.00°  b=5.061  chi2r=2.55
+The archive is unstable and may perform below expectations. If launching multiple, consecutive, heavy queries through Python, please space them out (e.g., using sleep(1)) to avoid overloading the system. Please contact the Gaia helpdesk in case of questions (https://www.cosmos.esa.int/web/gaia/gaia-helpdesk). Workaround solutions for the issues following the December 2025 infrastructure upgrade: https://www.cosmos.esa.int/web/gaia/news#WorkaroundArchive
+INFO: Query finished. [astroquery.utils.tap.core]
+  Vetting: PC  beta=2.28  odd/even=nansigma  sec_snr=0.03
+  Novelty: KNOWN_TOI
+  Plots saved for TOI-7032.01
+
+=================================================================
+  TIC 354518617  TOI-2540.01  —  Temperate sub-Neptune around M0V
+  P=12.7187 d  depth=1144 ppm  Teff=4036 K  Tmag=8.27
+=================================================================
+  Searching MAST: TIC 354518617  author=SPOC ...
+    Found 2 sector(s).
+  Pipeline used : SPOC
+  Data points   : 32,130
+  Time baseline : 759.3 days
+  Flux column   : pdcsap_flux
+  Detrend method: wotan  (window = 15.8 h)
+  RMS noise     : 496 ppm
+  [Planet 1] BLS: 20,000 periods × 50 durations
+    Period range  : 12.0828 – 13.3547 days
+    Duration range: 1.0 – 6.3 h
+    Bootstrap FAP (300 iterations) ... FAP = 0.00e+00
+  BLS: P=12.71876 d  SNR=16.7  FAP=0.00e+00  depth=976 ppm
+  Fitting batman transit model on 2544-point phase-fold (u1=0.62, u2=0.13) ...
+  Initial guess: Rp/Rs=0.0312  a/Rs=31.07  inc=89.45°
+  MAP fit: Rp/Rs=0.0312  a/Rs=24.85  inc=80.00°  b=4.316  χ²_r=2.72
+  Fit: Rp/Rs=0.0312  a/Rs=24.85  i=80.00°  b=4.316  chi2r=2.72
+INFO: Query finished. [astroquery.utils.tap.core]
+  Vetting: APC  beta=3.25  odd/even=1.32sigma  sec_snr=0.00
+  Novelty: KNOWN_TOI
+  Plots saved for TOI-2540.01
+
+=================================================================
+  TIC 303317324  TOI-4310.01  —  Habitable-zone sub-Neptune around K5V
+  P=29.5667 d  depth=1403 ppm  Teff=4159 K  Tmag=9.50
+=================================================================
+  Searching MAST: TIC 303317324  author=SPOC ...
+    Found 6 sector(s).
+  Pipeline used : SPOC
+  Data points   : 270,603
+  Time baseline : 2579.3 days
+  Flux column   : pdcsap_flux
+  Detrend method: wotan  (window = 29.0 h)
+  RMS noise     : 1614 ppm
+  [Planet 1] BLS: 20,000 periods × 50 durations
+    Period range  : 28.0884 – 31.0451 days
+    Duration range: 1.0 – 11.6 h
+    Bootstrap FAP (300 iterations) ... FAP = 0.00e+00
+  BLS: P=28.64690 d  SNR=21.4  FAP=0.00e+00  depth=1108 ppm
+  Fitting batman transit model on 5730-point phase-fold (u1=0.62, u2=0.13) ...
+  Initial guess: Rp/Rs=0.0333  a/Rs=50.08  inc=89.66°
+  MAP fit: Rp/Rs=0.0333  a/Rs=40.07  inc=80.00°  b=6.958  χ²_r=1.97
+  Fit: Rp/Rs=0.0333  a/Rs=40.07  i=80.00°  b=6.958  chi2r=1.97
+INFO: Query finished. [astroquery.utils.tap.core]
+  Vetting: APC  beta=3.24  odd/even=nansigma  sec_snr=1.22
+  Novelty: NOVEL
+  Plots saved for TOI-4310.01
+
+Saved 3 results to /Users/luisraultovarcontreras/Desktop/exoplanet_detector/plots/kmdwarf_numbers.json

@@ -1,0 +1,37 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run detector (default TOI-144.01)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/main.py",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "List top targets",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/main.py",
+      "args": ["--list"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Custom TOI (edit args below)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/main.py",
+      "args": ["--toi", "270.01", "--star-radius", "0.9"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Run without plots",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/main.py",
+      "args": ["--no-plot"],
+      "console": "integratedTerminal"
+    }
+  ]
+}
